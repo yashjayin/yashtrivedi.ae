@@ -52,7 +52,7 @@ STORIES = [
  "approach": "We structured the application with the son as the applicant, and took it to banks that will lend to a child against a parent's property. Because the bank assessed the son's age rather than the father's, the loan could run over a much longer tenure.",
  "outcome": "The financing was approved with the son as the applicant, on a longer tenure — which meant a smaller monthly instalment for the family.",
  "lesson": "If a property is in your father's, mother's or parents' name, the children can often still borrow. Some banks lend based on the children's age, so you get a longer tenure and a smaller instalment.",
- "guides": ["mortgage-buyout-refinance-uae", "dubai-mortgage-costs-borrowing"],
+ "guides": ["dubai-mortgage-costs-borrowing", "mortgage-buyout-refinance-uae"],
 },
 {
  "id": "buyout-equity-second-property",

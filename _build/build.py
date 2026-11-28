@@ -327,7 +327,7 @@ GCTA = f"""<div class="card gcta"><h3>Talk to Yash</h3><p>Free, no-obligation co
 
 def STORYBOX(slug):
     from stories_data import STORIES
-    rel = [st for st in STORIES if slug in st["guides"]]
+    rel = sorted([st for st in STORIES if slug in st["guides"]], key=lambda st: st["guides"].index(slug))
     if not rel: return ""
     st = rel[0]
     return f'<div class="card"><p class="eyebrow">Client story</p><h3>{st["title"]}</h3><p>{st["summary"]}</p><a class="more" href="/client-stories/#{st["id"]}">Read the full story →</a></div>'
@@ -409,7 +409,7 @@ stories_body = f"""<div class="wrap">
 <div class="prose">{GCTA}{AUTHOR}</div>
 </div><section></section>"""
 page("/client-stories/", "Client Stories | Yash Trivedi (Mr. Mortgage), Dubai Mortgage Advisor",
-     "Real, anonymised cases from Yash Trivedi (Mr. Mortgage): non-resident handover, complex business income, offset mortgage, one-income couples, family property, equity for a second home.",
+     "Real cases from Yash Trivedi (Mr. Mortgage): non-resident handover, complex business income, offset mortgage, one-income couples, equity for a 2nd home.",
      stories_body,
      [WEBSITE, {"@type": "CollectionPage", "@id": BASE + "/client-stories/#webpage", "url": BASE + "/client-stories/", "name": "Client stories", "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BASE + "/#person"}, "author": {"@id": BASE + "/#person"}, "dateModified": TODAY,
        "hasPart": [{"@type": "Article", "headline": st["title"], "description": st["summary"], "url": BASE + "/client-stories/#" + st["id"], "author": {"@id": BASE + "/#person"}} for st in STORIES]},
