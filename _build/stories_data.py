@@ -54,4 +54,15 @@ STORIES = [
  "lesson": "If a property is in your father's, mother's or parents' name, the children can often still borrow. Some banks lend based on the children's age, so you get a longer tenure and a smaller instalment.",
  "guides": ["mortgage-buyout-refinance-uae", "dubai-mortgage-costs-borrowing"],
 },
+{
+ "id": "buyout-equity-second-property",
+ "tag": "Buyout + equity release · Second property",
+ "title": "Not enough cash for the down payment — so we unlocked it from the home he already owned",
+ "summary": "A client wanted to buy a second property but was short of the down payment. A buyout with equity release on his existing home funded it, and both properties ended up financed.",
+ "challenge": "The client had found his next property, but didn't have enough cash for the down payment. What he did have was a home he already owned with a mortgage on it — and that home had built up equity over the years.",
+ "approach": "We restructured his existing mortgage through a buyout, moving it to a new bank and releasing part of the equity in that property. The released funds went towards the down payment on the new property. In parallel, we arranged the mortgage for the new purchase, making sure both loans fitted within his income and the lending rules, and timed the two so the money was there when he needed it.",
+ "outcome": "He bought the second property — with both properties financed: the original home through the buyout and equity release, and the new one with its own mortgage.",
+ "lesson": "Short of a down payment? If you already own property, the equity in it may be the answer. A buyout plus equity release can turn the home you have into the deposit for the one you want.",
+ "guides": ["mortgage-buyout-refinance-uae", "dubai-mortgage-costs-borrowing"],
+},
 ]
