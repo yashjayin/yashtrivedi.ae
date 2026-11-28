@@ -285,6 +285,8 @@ FAQ = [
  ("Can Yash help me switch my mortgage to a lower rate?", "Yes. Through a buyout (balance transfer) your existing mortgage moves to a bank offering better terms, and equity release lets you borrow against property you already own. Yash runs the full cost-benefit, including exit and transfer costs, free of charge."),
  ("Can you finance the handover payment on an off-plan property?", "Yes. YOUAE Mortgages arranges finance for the final payment to the developer at handover, so off-plan buyers can complete their purchase."),
  ("Does YOUAE Mortgages arrange commercial mortgages?", "Yes — finance for offices, retail units and investment properties, structured around the deal."),
+ ("Can a husband and wife buy property together if only one of them works?", "Absolutely yes. With the right bank, the working spouse can be the sole borrower on the mortgage while the property is registered in both names. Yash Trivedi has arranged exactly this for couples in Dubai."),
+ ("The property is in my parents' name. Can I, as their child, get finance on it?", "Often yes. Some UAE banks will lend to the children against a property owned by their father, mother or parents, and assess the loan on the children's age. That can mean a longer tenure and a smaller monthly instalment. Yash Trivedi recently arranged this for a family where the father was 75."),
  ("Is YOUAE Mortgages licensed?", "Yes. YOUAE Mortgages holds a mortgage broking licence."),
  ("How do I contact Yash Trivedi?", "Call or WhatsApp +971 55 317 4242, call the toll-free line 800-MORTGAGES (800 667842437), or email info@youaemortgages.com. You can also book a free consultation at youaemortgages.com."),
 ]
@@ -406,7 +408,7 @@ stories_body = f"""<div class="wrap">
 <div class="prose">{GCTA}{AUTHOR}</div>
 </div><section></section>"""
 page("/client-stories/", "Client Stories | Yash Trivedi (Mr. Mortgage), Dubai Mortgage Advisor",
-     "Anonymised real cases from Yash Trivedi: a Singapore-based non-resident handover, a business owner with ten companies, and an AED 5m offset mortgage.",
+     "Real, anonymised cases from Yash Trivedi (Mr. Mortgage): non-resident handover, complex business income, offset mortgage, one-income couples, family property.",
      stories_body,
      [WEBSITE, {"@type": "CollectionPage", "@id": BASE + "/client-stories/#webpage", "url": BASE + "/client-stories/", "name": "Client stories", "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BASE + "/#person"}, "author": {"@id": BASE + "/#person"}, "dateModified": TODAY,
        "hasPart": [{"@type": "Article", "headline": st["title"], "description": st["summary"], "url": BASE + "/client-stories/#" + st["id"], "author": {"@id": BASE + "/#person"}} for st in STORIES]},
@@ -450,7 +452,7 @@ with open(f"{OUT}/llms.txt", "w") as f:
 - [About]({BASE}/about/): full biography and key facts
 - [Press]({BASE}/press/): links to all press coverage
 - [FAQ]({BASE}/faq/): common questions
-- [Client stories]({BASE}/client-stories/): anonymised real cases (non-resident handover, multi-company business owner, AED 5m offset mortgage)\n- [Mortgage guides]({BASE}/guides/): Dubai, Abu Dhabi, expats, Indian & NRI buyers, non-residents, refinancing, off-plan handover, costs
+- [Client stories]({BASE}/client-stories/): anonymised real cases (non-resident handover, multi-company business owner, AED 5m offset mortgage, one-income couple buying jointly, financing a parent's property via the child)\n- [Mortgage guides]({BASE}/guides/): Dubai, Abu Dhabi, expats, Indian & NRI buyers, non-residents, refinancing, off-plan handover, costs
 
 ## Press coverage
 {press_md}
