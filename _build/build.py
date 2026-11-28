@@ -123,7 +123,7 @@ def page(path, title, desc, body, graph, ogtype="website"):
 </main>
 <footer><div class="wrap">
 <div>© 2026 Yash Trivedi · Mortgage Advisor · Founder &amp; CEO, <a href="{CO}/">YOUAE Mortgages</a> · Dubai, UAE<br><span class="muted">YOUAE Mortgages holds a mortgage broking licence. Mortgage approval is subject to bank eligibility criteria.</span></div>
-<div><a href="/about/">About</a> · <a href="/press/">Press</a> · <a href="/faq/">FAQ</a> · <a href="/guides/">Mortgage guides</a></div>
+<div><a href="/about/">About</a> · <a href="/press/">Press</a> · <a href="/faq/">FAQ</a> · <a href="/client-stories/">Client stories</a> · <a href="/guides/">Mortgage guides</a></div>
 </div></footer>
 </body>
 </html>
@@ -198,7 +198,7 @@ home_body = f"""<div class="wrap hero">
 <p class="eyebrow">Client stories</p>
 <h2>Rated 5.0 by homebuyers across the UAE.</h2>
 <div class="grid3">{''.join(f'<blockquote class="card review"><b>★★★★★</b><p>“{q}”</p><cite>{n} · Google review</cite></blockquote>' for q, n in REVIEWS)}</div>
-<p style="margin-top:22px"><a href="{CO}/google-reviews/">Read all 150+ Google reviews →</a></p>
+<p style="margin-top:22px"><a href="/client-stories/">Read real client stories →</a> &nbsp;·&nbsp; <a href="{CO}/google-reviews/">All 150+ Google reviews →</a></p>
 </div></section>
 {CONTACT}"""
 
@@ -322,6 +322,13 @@ AUTHOR = f"""<aside class="card author">
 GCTA = f"""<div class="card gcta"><h3>Talk to Yash</h3><p>Free, no-obligation consultation — an honest read on your eligibility, budget and the right lender.</p>
 <div class="cta"><a class="btn primary" href="{CO}/get-started-with-mortgage/">Book a Free Consultation</a><a class="btn" href="https://wa.me/971553174242">WhatsApp</a><a class="btn" href="tel:800667842437">800-MORTGAGES</a></div></div>"""
 
+def STORYBOX(slug):
+    from stories_data import STORIES
+    rel = [st for st in STORIES if slug in st["guides"]]
+    if not rel: return ""
+    st = rel[0]
+    return f'<div class="card"><p class="eyebrow">Client story</p><h3>{st["title"]}</h3><p>{st["summary"]}</p><a class="more" href="/client-stories/#{st["id"]}">Read the full story →</a></div>'
+
 def guide_page(g):
     path = f"/guides/{g['slug']}/"
     secs = "".join(f"<h2>{h}</h2>{b}" for h, b in g["sections"])
@@ -336,6 +343,7 @@ def guide_page(g):
 {secs}
 <h2>Common questions</h2>
 <div class="faq">{faqs}</div>
+{STORYBOX(g["slug"])}
 {GCTA}
 {AUTHOR}
 <h2>More guides</h2>
@@ -374,6 +382,36 @@ page("/guides/", "UAE Mortgage Guides | Yash Trivedi (Mr. Mortgage)",
        "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": BASE + "/guides/" + g["slug"] + "/", "name": g["h1"]} for i, g in enumerate(GUIDES)]}},
       {"@id": BASE + "/#person", "@type": "Person", "name": "Yash Trivedi"}, crumbs("Guides", "/guides/")])
 
+
+# ---------- Client stories ----------
+from stories_data import STORIES
+GT = {g["slug"]: g["h1"] for g in GUIDES}
+def story_html(st):
+    gl = " · ".join(f'<a href="/guides/{x}/">{GT[x]}</a>' for x in st["guides"])
+    return f"""<article class="card story" id="{st['id']}">
+<p class="eyebrow">{st['tag']}</p>
+<h2>{st['title']}</h2>
+<h3>The challenge</h3><p>{st['challenge']}</p>
+<h3>What we did</h3><p>{st['approach']}</p>
+<h3>The outcome</h3><p><strong>{st['outcome']}</strong></p>
+<p class="muted"><em>{st['lesson']}</em></p>
+<p class="muted" style="font-size:14px">Related: {gl}</p>
+</article>"""
+stories_body = f"""<div class="wrap">
+<div class="crumbs"><a href="/">Yash Trivedi</a> / Client stories</div>
+<div class="prose page-head"><p class="eyebrow">Client stories</p>
+<h1><span class="big">Real cases, real outcomes</span></h1>
+<p class="lede">A few recent cases handled personally by <strong>Yash Trivedi (Mr. Mortgage)</strong> and the YOUAE Mortgages team — shared anonymously, with the client's details removed.</p></div>
+<div class="stories prose">{''.join(story_html(st) for st in STORIES)}</div>
+<div class="prose">{GCTA}{AUTHOR}</div>
+</div><section></section>"""
+page("/client-stories/", "Client Stories | Yash Trivedi (Mr. Mortgage), Dubai Mortgage Advisor",
+     "Anonymised real cases from Yash Trivedi: a Singapore-based non-resident handover, a business owner with ten companies, and an AED 5m offset mortgage.",
+     stories_body,
+     [WEBSITE, {"@type": "CollectionPage", "@id": BASE + "/client-stories/#webpage", "url": BASE + "/client-stories/", "name": "Client stories", "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BASE + "/#person"}, "author": {"@id": BASE + "/#person"}, "dateModified": TODAY,
+       "hasPart": [{"@type": "Article", "headline": st["title"], "description": st["summary"], "url": BASE + "/client-stories/#" + st["id"], "author": {"@id": BASE + "/#person"}} for st in STORIES]},
+      {"@id": BASE + "/#person", "@type": "Person", "name": "Yash Trivedi"}, crumbs("Client stories", "/client-stories/")])
+
 # robots, sitemap, llms.txt
 bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
 with open(f"{OUT}/robots.txt", "w") as f:
@@ -384,7 +422,7 @@ with open(f"{OUT}/robots.txt", "w") as f:
 
 with open(f"{OUT}/sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-    for p, pr in [("/", "1.0"), ("/about/", "0.9"), ("/press/", "0.8"), ("/faq/", "0.8"), ("/guides/", "0.6")] + [(f"/guides/{g['slug']}/", "0.6") for g in GUIDES]:
+    for p, pr in [("/", "1.0"), ("/about/", "0.9"), ("/press/", "0.8"), ("/faq/", "0.8"), ("/guides/", "0.6"), ("/client-stories/", "0.7")] + [(f"/guides/{g['slug']}/", "0.6") for g in GUIDES]:
         f.write(f"  <url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n")
     f.write("</urlset>\n")
 
@@ -412,7 +450,7 @@ with open(f"{OUT}/llms.txt", "w") as f:
 - [About]({BASE}/about/): full biography and key facts
 - [Press]({BASE}/press/): links to all press coverage
 - [FAQ]({BASE}/faq/): common questions
-- [Mortgage guides]({BASE}/guides/): Dubai, Abu Dhabi, expats, Indian & NRI buyers, non-residents, refinancing, off-plan handover, costs
+- [Client stories]({BASE}/client-stories/): anonymised real cases (non-resident handover, multi-company business owner, AED 5m offset mortgage)\n- [Mortgage guides]({BASE}/guides/): Dubai, Abu Dhabi, expats, Indian & NRI buyers, non-residents, refinancing, off-plan handover, costs
 
 ## Press coverage
 {press_md}
