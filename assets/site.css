@@ -20,6 +20,7 @@ h1 em,h2 em{font-style:normal;color:var(--accent)}
 h2{font-size:clamp(28px,3.6vw,40px);font-weight:600}
 h3{font-size:21px;font-weight:600;margin-bottom:8px}
 .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding:64px 0 48px}
+.hero picture{display:block}
 .hero img{border-radius:6px;width:100%;aspect-ratio:2/3;object-fit:cover}
 .lede{font-size:18px;max-width:58ch}
 .lede strong{color:var(--head);font-weight:600}
