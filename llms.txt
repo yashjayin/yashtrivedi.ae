@@ -19,7 +19,7 @@
 - [About](https://www.yashtrivedi.ae/about/): full biography and key facts
 - [Press](https://www.yashtrivedi.ae/press/): links to all press coverage
 - [FAQ](https://www.yashtrivedi.ae/faq/): common questions
-- [Client stories](https://www.yashtrivedi.ae/client-stories/): anonymised real cases (non-resident handover, multi-company business owner, AED 5m offset mortgage, one-income couple buying jointly, financing a parent's property via the child, buyout plus equity release to fund a second property's down payment)
+- [Client stories](https://www.yashtrivedi.ae/client-stories/): anonymised real cases (non-resident handover, multi-company business owner, AED 5m offset mortgage, one-income couple buying jointly, financing a parent's property via the child, buyout plus equity release to fund a second property's down payment, 100% financing of an investment property using a paid-up home)
 - [Mortgage guides](https://www.yashtrivedi.ae/guides/): Dubai, Abu Dhabi, expats, Indian & NRI buyers, non-residents, refinancing, off-plan handover, costs
 
 ## Press coverage
@@ -81,6 +81,9 @@ Often yes. Some UAE banks will lend to the children against a property owned by 
 
 ### I don't have enough down payment for a second property. Can I use the equity in my current home?
 Often yes. If your existing property has built up equity, a mortgage buyout with equity release can free up funds towards the down payment on the next property, while the new purchase is financed with its own mortgage. It depends on your equity, income and the lenders' policies. Yash Trivedi has arranged exactly this, with both properties financed.
+
+### Can I buy a property in Dubai with 100% financing?
+Not with a single mortgage: UAE Central Bank rules cap how much a bank can lend against one property. But if you already own a property outright, releasing equity from it can cover the down payment while a mortgage covers the rest, so the full price of the new property is financed and you pay only the purchase costs, such as DLD and agency fees. Yash Trivedi has arranged exactly this for an investor client.
 
 ### Is YOUAE Mortgages licensed?
 Yes. YOUAE Mortgages holds a mortgage broking licence.

@@ -65,4 +65,16 @@ STORIES = [
  "lesson": "Short of a down payment? If you already own property, the equity in it may be the answer. A buyout plus equity release can turn the home you have into the deposit for the one you want.",
  "guides": ["mortgage-buyout-refinance-uae", "dubai-mortgage-costs-borrowing"],
 },
+{
+ "id": "paid-up-property-100-percent-finance",
+ "tag": "Equity release · Investment property",
+ "title": "How a client bought an investment property with 100% of the price financed",
+ "summary": "A client with a fully paid-up home released 50% of its value and took a 50% mortgage on a new property, funding its full price and paying only the purchase costs himself.",
+ "challenge": "The client owned a ready property outright, with no mortgage on it. He wanted to buy a second property to rent out, but didn't want to use his savings for a large down payment.",
+ "approach": "We arranged 50% finance on his fully paid-up property, releasing half of its value as cash. That covered the down payment on the new property, and we arranged a 50% mortgage on the new property for the rest. Between the two, the full purchase price of the new property was financed.",
+ "outcome": "The client bought the second property with 100% of the price financed, paying only the purchase costs himself — the DLD fees and the brokerage fee — and started earning rental income from it.",
+ "lesson": "No bank will lend 100% on a single property, but if you own a property outright, its value can work for you. Equity release on the home you own plus a mortgage on the new one can fund the whole price.",
+ "guides": ["dubai-mortgage-costs-borrowing", "mortgage-buyout-refinance-uae"],
+ "preview": "dubai-mortgage-costs-borrowing",
+},
 ]
